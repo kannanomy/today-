@@ -14,7 +14,7 @@ pipeline {
         }
         stage ('git checkout') {
             steps {
-                git 'git branch: \'master\', url: \'https://github.com/kannanomy/today-.git\''
+                git 'https://github.com/kannanomy/today-.git'
             }
         }      
         stage('Compile') {
