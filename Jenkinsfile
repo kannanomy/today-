@@ -6,7 +6,17 @@ pipeline {
         maven 'maven3'
     }
     
-    stages {   
+    stages { 
+        stage ('cleanWs') {
+            steps {
+                cleanWs()
+            }
+        }
+        stage ('git checkout') {
+            steps {
+                git 'git branch: \'master\', url: \'https://github.com/kannanomy/today-.git\''
+            }
+        }      
         stage('Compile') {
             steps {
             sh 'mvn compile'
